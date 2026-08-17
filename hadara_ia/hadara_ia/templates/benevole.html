@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Espace bénévole{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+      <div>
+        <h1 style="font-size:1.9rem; margin-bottom:4px;">Espace bénévole</h1>
+        <p style="color: var(--color-ink-60); margin:0;">Bienvenue {{ current_user_name }}.</p>
+      </div>
+
+      <div class="card" id="profileCard" style="min-width:260px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <span style="font-size:0.85rem; font-weight:600;">Mon statut</span>
+          <span id="statusIndicator"><span class="dot dot-disponible"></span>Chargement…</span>
+        </div>
+        <div style="display:flex; gap:6px; margin-top:10px;">
+          <button class="btn btn-primary btn-sm" data-set-status="disponible" style="flex:1;">Disponible</button>
+          <button class="btn btn-outline btn-sm" data-set-status="indisponible" style="flex:1;">Indisponible</button>
+        </div>
+        <div id="positionStatus" style="margin-top:10px; font-size:0.76rem; color: var(--color-ink-60);">
+          Position non détectée.
+        </div>
+      </div>
+    </div>
+
+    <div id="volunteerAlerts"></div>
+
+    <div class="kanban">
+      <div class="kanban-column">
+        <h4>Missions proposées</h4>
+        <div id="colProposees"></div>
+      </div>
+      <div class="kanban-column">
+        <h4>Mes missions en cours</h4>
+        <div id="colEnCours"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/routing.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/benevole.js') }}"></script>
+{% endblock %}

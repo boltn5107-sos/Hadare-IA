@@ -1,0 +1,874 @@
+/* ==========================================================================
+   Hadara IA — Design system
+   Palette imposée par le cahier des charges (§10) :
+   vert profond dominant, doré rare, fond ivoire, sobre et institutionnel.
+   ========================================================================== */
+
+:root {
+  /* Couleurs officielles */
+  --color-green-deep: #075E54;
+  --color-green-emerald: #0B8068;
+  --color-gold: #C9A227;
+  --color-ivory: #F7F3E8;
+  --color-white: #FFFFFF;
+  --color-ink: #1F2933;
+
+  /* Dérivées (usage interne uniquement, jamais de nouvelle teinte "libre") */
+  --color-green-deep-10: rgba(7, 94, 84, 0.08);
+  --color-green-deep-20: rgba(7, 94, 84, 0.16);
+  --color-gold-15: rgba(201, 162, 39, 0.14);
+  --color-ink-60: rgba(31, 41, 51, 0.62);
+  --color-ink-35: rgba(31, 41, 51, 0.35);
+  --color-border: rgba(31, 41, 51, 0.10);
+
+  /* Statuts (utilisés pour les badges de demandes d'assistance) */
+  --status-attente: #B7791F;
+  --status-prise: #0B7285;
+  --status-cours: #0B8068;
+  --status-resolue: #2F855A;
+
+  /* Typographie */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Rythme */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 1px 3px rgba(31, 41, 51, 0.06);
+  --shadow-md: 0 8px 24px rgba(7, 94, 84, 0.10);
+  --shadow-lg: 0 16px 40px rgba(7, 94, 84, 0.14);
+  --container-width: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-ivory);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--color-green-deep);
+}
+
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1em; color: var(--color-ink); }
+
+a { color: var(--color-green-emerald); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+img { max-width: 100%; display: block; }
+
+button, input, select, textarea { font-family: inherit; font-size: 1rem; }
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Motif géométrique islamique discret (signature) -------------
+   Étoile à huit branches, utilisée en filigrane très léger uniquement
+   dans les en-têtes de section — jamais comme fond de page général. */
+.star-motif {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23075E54' stroke-width='1.1'%3E%3Cpath d='M60 8 L82 38 L112 60 L82 82 L60 112 L38 82 L8 60 L38 38 Z'/%3E%3Cpath d='M60 24 L74 45 L96 60 L74 75 L60 96 L46 75 L24 60 L46 45 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* ---------- Barre de navigation ------------------------------------- */
+.navbar {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--color-green-deep);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-green-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--color-ink);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: var(--color-green-deep-10);
+  color: var(--color-green-deep);
+  text-decoration: none;
+}
+
+.nav-cta {
+  background: var(--color-green-deep) !important;
+  color: var(--color-white) !important;
+}
+.nav-cta:hover { background: var(--color-green-emerald) !important; }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--color-green-deep);
+  cursor: pointer;
+}
+
+/* ---------- Sous-navigation admin ---------------------------------------- */
+.admin-subnav {
+  background: var(--color-ivory);
+  border-top: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+.admin-subnav-inner {
+  display: flex;
+  gap: 4px;
+  padding: 8px 24px;
+  white-space: nowrap;
+}
+.admin-subnav-inner a {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-ink-60);
+}
+.admin-subnav-inner a:hover {
+  background: var(--color-white);
+  color: var(--color-green-deep);
+  text-decoration: none;
+}
+
+/* ---------- Bandeau d'alertes global -------------------------------------- */
+.alert-banner {
+  padding: 10px 0;
+  font-size: 0.86rem;
+  text-align: center;
+}
+.alert-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  padding-right: 34px;
+}
+.alert-banner-inner button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+}
+.alert-banner-inner button:hover { opacity: 1; }
+.alert-info { background: var(--color-green-deep-10); color: var(--color-green-deep); }
+.alert-attention { background: #FBEFDD; color: var(--status-attente); }
+.alert-urgent { background: #FBEAEA; color: #9B2C2C; }
+
+/* ---------- Boutons --------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:hover { text-decoration: none; }
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--color-green-deep);
+  color: var(--color-white);
+}
+.btn-primary:hover { background: var(--color-green-emerald); }
+
+.btn-gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+.btn-gold:hover { filter: brightness(1.05); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--color-green-deep);
+  color: var(--color-green-deep);
+}
+.btn-outline:hover { background: var(--color-green-deep-10); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-ink-60);
+}
+.btn-ghost:hover { background: var(--color-green-deep-10); }
+
+.btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+.btn-block { width: 100%; }
+
+/* ---------- Cartes ------------------------------------------------------ */
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 22px;
+}
+
+.card-hover { transition: box-shadow 0.2s ease, transform 0.2s ease; }
+.card-hover:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+/* ---------- Hero (accueil) --------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--color-green-deep) 0%, #0a6d61 100%);
+  color: var(--color-white);
+  padding: 64px 0 88px;
+}
+
+.hero h1 { color: var(--color-white); }
+.hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.hero p.lead {
+  color: rgba(255,255,255,0.86);
+  font-size: 1.05rem;
+  max-width: 560px;
+}
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+  background: var(--color-white);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: var(--shadow-lg);
+  max-width: 620px;
+  margin-top: 28px;
+}
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  background: transparent;
+  color: var(--color-ink);
+}
+.search-bar button {
+  border: none;
+  border-radius: 999px;
+  background: var(--color-green-deep);
+  color: var(--color-white);
+  padding: 0 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.search-bar button:hover { background: var(--color-green-emerald); }
+
+/* ---------- Actions rapides --------------------------------------------- */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: -52px;
+  position: relative;
+  z-index: 5;
+}
+
+.quick-action {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 22px 18px;
+  text-align: center;
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.quick-action:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  text-decoration: none;
+}
+.quick-action .qa-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-green-deep-10);
+  color: var(--color-green-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+.quick-action strong { display: block; font-family: var(--font-display); color: var(--color-green-deep); }
+.quick-action span { font-size: 0.82rem; color: var(--color-ink-60); }
+
+/* ---------- Sections génériques ----------------------------------------- */
+.section { padding: 56px 0; }
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.section-header p { margin: 0; color: var(--color-ink-60); }
+
+.divider-gold {
+  width: 54px;
+  height: 3px;
+  background: var(--color-gold);
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Badges de statut --------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.badge-attente { background: #FBEFDD; color: var(--status-attente); }
+.badge-prise { background: #E1F3F6; color: var(--status-prise); }
+.badge-cours { background: #E1F1EC; color: var(--status-cours); }
+.badge-resolue { background: #E3F3E9; color: var(--status-resolue); }
+
+.badge-official {
+  background: var(--color-gold-15);
+  color: #7A5E12;
+}
+
+/* Nouveaux statuts de mission (flux bénévole) */
+.badge-acceptee { background: #E1F3F6; color: var(--status-prise); }
+.badge-en_route { background: #EAE4F7; color: #5B3FA0; }
+.badge-en_intervention { background: #E1F1EC; color: var(--status-cours); }
+.badge-annulee { background: #F1F1F1; color: var(--color-ink-60); }
+
+/* Priorités */
+.badge-priorite-basse { background: #EEF2F2; color: var(--color-ink-60); }
+.badge-priorite-normale { background: var(--color-green-deep-10); color: var(--color-green-deep); }
+.badge-priorite-haute { background: #FBEFDD; color: var(--status-attente); }
+.badge-priorite-urgente { background: #FBEAEA; color: #9B2C2C; }
+
+/* Statuts génériques (utilisateurs actifs/inactifs, documents...) */
+.badge-neutral { background: #F1F1F1; color: var(--color-ink-60); }
+.badge-success { background: #E3F3E9; color: #2F855A; }
+.badge-warning { background: #FBEFDD; color: var(--status-attente); }
+.badge-danger { background: #FBEAEA; color: #9B2C2C; }
+
+/* ---------- Formulaires --------------------------------------------------- */
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+  color: var(--color-ink);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--color-green-emerald);
+  outline: none;
+}
+.field textarea { resize: vertical; min-height: 100px; }
+
+.pill-select { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill-select label {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+.pill-select input { display: none; }
+.pill-select input:checked + span { color: var(--color-white); }
+.pill-select label:has(input:checked) {
+  background: var(--color-green-deep);
+  border-color: var(--color-green-deep);
+  color: var(--color-white);
+}
+
+/* ---------- Assistant / chat ----------------------------------------------- */
+.chat-shell {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  height: min(460px, 68vh);
+  overflow: hidden;
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.msg { max-width: 78%; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.94rem; }
+.msg-user {
+  align-self: flex-end;
+  background: var(--color-green-deep);
+  color: var(--color-white);
+  border-bottom-right-radius: 4px;
+}
+.msg-assistant {
+  align-self: flex-start;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  border-bottom-left-radius: 4px;
+}
+.msg-sources {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.78rem;
+  color: var(--color-ink-60);
+}
+.msg-sources .badge-official { font-size: 0.68rem; padding: 2px 8px; margin-left: 6px; }
+
+.chat-suggestions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 14px 10px;
+}
+.chip {
+  border: 1px solid var(--color-border);
+  background: var(--color-ivory);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: var(--color-ink);
+}
+.chip:hover { background: var(--color-green-deep-10); border-color: var(--color-green-deep); }
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-white);
+}
+.chat-input-row input {
+  flex: 1;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.92rem;
+}
+.chat-input-row button {
+  border: none;
+  background: var(--color-green-deep);
+  color: var(--color-white);
+  border-radius: 999px;
+  padding: 0 18px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.chat-input-row button:hover { background: var(--color-green-emerald); }
+
+.typing-dots span {
+  display: inline-block;
+  width: 5px; height: 5px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: var(--color-ink-35);
+  animation: blink 1.2s infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+
+/* ---------- Carte -------------------------------------------------------- */
+.map-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+#map {
+  height: 560px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+.category-list { display: flex; flex-direction: column; gap: 6px; }
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+.category-item:hover { background: var(--color-green-deep-10); }
+.category-item.active {
+  background: var(--color-green-deep);
+  color: var(--color-white);
+}
+
+.leaflet-popup-content h4 { margin: 0 0 4px; color: var(--color-green-deep); }
+
+/* ---------- Programme ---------------------------------------------------- */
+.date-tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+.date-tab {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.date-tab.active { background: var(--color-green-deep); color: var(--color-white); border-color: var(--color-green-deep); }
+
+.event-card {
+  display: flex;
+  gap: 18px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  margin-bottom: 12px;
+}
+.event-time {
+  min-width: 68px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-green-deep);
+  font-size: 1.1rem;
+}
+.event-time small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 0.72rem; color: var(--color-ink-60); }
+
+/* ---------- Kanban bénévole ------------------------------------------------ */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.kanban-column {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 14px;
+  min-height: 200px;
+}
+.kanban-column h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-60);
+  margin-bottom: 12px;
+}
+.mission-card {
+  background: var(--color-ivory);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--color-border);
+}
+.mission-card p { margin: 4px 0; font-size: 0.88rem; }
+.mission-card .meta { font-size: 0.76rem; color: var(--color-ink-60); }
+.mission-actions { display: flex; gap: 6px; margin-top: 10px; }
+
+/* ---------- Dashboard admin ------------------------------------------------ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.stat-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 20px;
+  text-align: left;
+}
+.stat-card .value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-green-deep);
+  font-weight: 700;
+}
+.stat-card .label { font-size: 0.8rem; color: var(--color-ink-60); }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--color-white); border-radius: var(--radius-md); overflow: hidden; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--color-border); font-size: 0.88rem; }
+th { color: var(--color-ink-60); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ---------- Login --------------------------------------------------------- */
+.auth-shell {
+  max-width: 420px;
+  margin: 64px auto;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 40px;
+  border: 1px solid var(--color-border);
+}
+.flash {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+}
+.flash-error { background: #FBEAEA; color: #9B2C2C; }
+.flash-success { background: #E3F3E9; color: #2F855A; }
+
+/* ---------- Modales (formulaires admin) ------------------------------------ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(31,41,51,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+}
+.modal-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+.modal-card h3 { margin-bottom: 18px; }
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* ---------- Barre d'outils admin (recherche + filtres + bouton d'ajout) --- */
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.admin-toolbar input[type="search"],
+.admin-toolbar select {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  font-size: 0.88rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--color-ink-60);
+}
+
+/* Petites pastilles indicateur disponibilité bénévole */
+.dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+.dot-disponible { background: var(--status-cours); }
+.dot-indisponible { background: var(--color-ink-35); }
+.dot-en_mission { background: var(--color-gold); }
+
+/* ---------- Footer --------------------------------------------------------- */
+footer {
+  background: var(--color-green-deep);
+  color: rgba(255,255,255,0.8);
+  padding: 32px 0;
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 64px;
+}
+footer strong { color: var(--color-white); font-family: var(--font-display); }
+
+/* ---------- Responsive ------------------------------------------------------ */
+
+/* Menu mobile : caché par défaut sous 860px, ouvert via JS (.nav-links-open) */
+.nav-links-open {
+  display: flex !important;
+  flex-direction: column;
+  position: absolute;
+  top: 58px;
+  right: 16px;
+  left: 16px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: var(--shadow-md);
+  z-index: 60;
+}
+.nav-links-open a { width: 100%; }
+
+@media (max-width: 1024px) {
+  .stat-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .quick-actions { grid-template-columns: repeat(2, 1fr); }
+  .map-layout { grid-template-columns: 1fr; }
+  .kanban { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  #map { height: 420px; }
+  .admin-toolbar { flex-direction: column; align-items: stretch !important; }
+  .admin-toolbar > * { width: 100%; }
+}
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+}
+
+@media (max-width: 640px) {
+  .quick-actions { grid-template-columns: 1fr; margin-top: 20px; }
+  .hero { padding: 32px 0 48px; }
+  .stat-grid { grid-template-columns: 1fr; }
+  .search-bar { flex-direction: column; border-radius: var(--radius-md); padding: 10px; }
+  .search-bar input { padding: 10px 12px; }
+  .search-bar button { padding: 12px; margin-top: 4px; }
+  .section { padding: 36px 0; }
+  .section-header { flex-direction: column; align-items: flex-start; }
+  .container { padding: 0 16px; }
+  .chat-shell { height: min(420px, 72vh); border-radius: var(--radius-md); }
+  .chat-messages { padding: 14px; }
+  .msg { max-width: 88%; font-size: 0.9rem; }
+  .date-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .date-tab { flex: 0 0 auto; }
+  .event-card { flex-direction: column; gap: 8px; }
+  .event-time { text-align: left; }
+  .admin-subnav-inner { padding: 8px 16px; }
+  table { font-size: 0.8rem; }
+  th, td { padding: 9px 10px; }
+  .modal-card { width: calc(100% - 24px) !important; padding: 20px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

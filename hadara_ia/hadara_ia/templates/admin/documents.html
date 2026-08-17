@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Documents RAG{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Base documentaire de l'assistant</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:20px;">
+      Ajouter, valider, modifier ou supprimer les documents utilisés par Hadara IA.
+      Un document n'est indexé (et donc utilisable par l'assistant) qu'après validation.
+    </p>
+
+    <div class="admin-toolbar">
+      <span></span>
+      <button class="btn btn-primary btn-sm" id="btnAdd">+ Ajouter un document</button>
+    </div>
+
+    <div class="table-wrap card" style="padding:0;">
+      <table id="documentsTable">
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Catégorie</th>
+            <th>Officiel</th>
+            <th>Statut</th>
+            <th>Chunks</th>
+            <th>Ajouté par</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_documents.js') }}"></script>
+{% endblock %}

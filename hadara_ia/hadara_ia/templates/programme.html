@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Programme{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Programme</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:24px;">
+      Consultez les événements par jour.
+    </p>
+
+    <div class="date-tabs" id="dateTabs">
+      <div class="date-tab active" data-date="">Tous</div>
+      {% for d in dates %}
+        <div class="date-tab" data-date="{{ d }}">{{ d }}</div>
+      {% endfor %}
+    </div>
+
+    <div id="eventsList">
+      <p style="color: var(--color-ink-60);">Chargement du programme…</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/programme.js') }}"></script>
+{% endblock %}

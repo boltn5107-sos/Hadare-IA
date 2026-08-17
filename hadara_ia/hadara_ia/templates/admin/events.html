@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Programme (admin){% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Programme &amp; événements</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:20px;">Ajouter, modifier ou supprimer un événement.</p>
+
+    <div class="admin-toolbar">
+      <input type="search" id="searchInput" placeholder="Rechercher un événement…">
+      <button class="btn btn-primary btn-sm" id="btnAdd">+ Nouvel événement</button>
+    </div>
+
+    <div id="eventsList"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_events.js') }}"></script>
+{% endblock %}

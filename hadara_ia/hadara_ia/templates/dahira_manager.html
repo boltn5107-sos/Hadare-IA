@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Ma dahira{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:40px;">
+  <div class="container" style="max-width:640px;">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Ma dahira</h1>
+
+    {% if dahira %}
+    <div class="card">
+      <span class="badge badge-cours" style="margin-bottom:10px;">Dahira</span>
+      <h3 style="margin-bottom:6px;">{{ dahira.name }}</h3>
+      <p style="color: var(--color-ink-60);">{{ dahira.description or "Aucune description." }}</p>
+      <p style="margin:0; font-size:0.88rem;"><strong>Lieu :</strong> {{ dahira.location_name or "—" }}</p>
+      <p style="margin:0; font-size:0.88rem;"><strong>Contact :</strong> {{ dahira.contact_name or "—" }} {% if dahira.contact_phone %}({{ dahira.contact_phone }}){% endif %}</p>
+    </div>
+    {% else %}
+    <div class="card">
+      <p style="margin:0;">Aucune dahira ne vous est associée pour le moment. Contactez un administrateur.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Historique de mes missions{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Historique de mes missions</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:20px;">Missions résolues ou annulées.</p>
+
+    <div class="table-wrap card" style="padding:0;">
+      <table id="historiqueTable">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Statut</th>
+            <th>Clôturée le</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script>
+(function () {
+  const tbody = document.querySelector('#historiqueTable tbody');
+  const statusBadge = { RESOLUE: 'badge-resolue', ANNULEE: 'badge-annulee' };
+
+  async function load() {
+    let missions;
+    try {
+      missions = await apiFetch('/api/benevole/historique');
+    } catch (e) {
+      toast(e.message, true);
+      return;
+    }
+
+    if (!missions.length) {
+      tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state">Aucune mission dans l'historique pour le moment.</div></td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = missions
+      .map((m) => `
+        <tr>
+          <td>${escapeHtml(m.type)}</td>
+          <td>${escapeHtml(m.description)}</td>
+          <td><span class="badge ${statusBadge[m.status] || 'badge-neutral'}">${escapeHtml(m.status_label)}</span></td>
+          <td>${escapeHtml(m.updated_at || '—')}</td>
+        </tr>`)
+      .join('');
+  }
+
+  load();
+})();
+</script>
+{% endblock %}

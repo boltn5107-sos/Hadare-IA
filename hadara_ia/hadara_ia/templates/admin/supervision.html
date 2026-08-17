@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Supervision{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Carte de supervision</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:20px;">
+      Demandes actives (par priorité) et bénévoles disponibles en temps réel.
+    </p>
+
+    <div class="map-layout">
+      <div class="card">
+        <h3 style="font-size:0.95rem; margin-bottom:12px;">Légende</h3>
+        <div class="category-list">
+          <div class="category-item" style="cursor:default;"><span><span class="dot" style="background:#9B2C2C;"></span>Demande urgente</span></div>
+          <div class="category-item" style="cursor:default;"><span><span class="dot" style="background:#B7791F;"></span>Demande haute/normale</span></div>
+          <div class="category-item" style="cursor:default;"><span><span class="dot dot-disponible"></span>Bénévole disponible</span></div>
+          <div class="category-item" style="cursor:default;"><span><span class="dot dot-en_mission"></span>Bénévole en mission</span></div>
+        </div>
+
+        <h3 style="font-size:0.95rem; margin:20px 0 12px;">Résumé</h3>
+        <div id="supervisionSummary" style="font-size:0.85rem; color: var(--color-ink-60);">Chargement…</div>
+      </div>
+      <div id="map"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_supervision.js') }}"></script>
+{% endblock %}

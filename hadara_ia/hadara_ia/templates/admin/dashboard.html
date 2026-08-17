@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Dashboard{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Vue d'ensemble</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:24px;">
+      Activité en temps réel sur Tivaouane.
+    </p>
+
+    <div class="stat-grid" id="statGrid">
+      <div class="stat-card"><div class="value">—</div><div class="label">Pèlerins actifs</div></div>
+      <div class="stat-card"><div class="value">—</div><div class="label">Bénévoles actifs</div></div>
+      <div class="stat-card"><div class="value">—</div><div class="label">Demandes en attente</div></div>
+      <div class="stat-card"><div class="value">—</div><div class="label">Interventions en cours</div></div>
+      <div class="stat-card"><div class="value">—</div><div class="label">Demandes résolues</div></div>
+      <div class="stat-card"><div class="value">—</div><div class="label">Dahiras enregistrées</div></div>
+    </div>
+
+    <div class="section-header" style="margin-top:40px;">
+      <div><h2 style="font-size:1.3rem;">Zones actives</h2><p>Zones les plus citées dans les demandes récentes.</p></div>
+    </div>
+    <div id="zonesActives" class="quick-actions" style="margin-top:0;"></div>
+
+    <div class="section-header" style="margin-top:40px;">
+      <div><h2 style="font-size:1.3rem;">Dernières demandes</h2></div>
+      <a href="{{ url_for('admin.requests_page') }}" class="btn btn-outline btn-sm">Voir toutes les demandes</a>
+    </div>
+
+    <div class="table-wrap card" style="padding:0;">
+      <table id="requestsTable">
+        <thead>
+          <tr>
+            <th>Demandeur</th>
+            <th>Type</th>
+            <th>Priorité</th>
+            <th>Statut</th>
+            <th>Bénévole</th>
+            <th>Créée le</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}

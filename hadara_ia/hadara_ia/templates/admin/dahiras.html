@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Dahiras{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Dahiras</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:20px;">Gérer les dahiras enregistrées.</p>
+
+    <div class="admin-toolbar">
+      <input type="search" id="searchInput" placeholder="Rechercher une dahira…">
+      <button class="btn btn-primary btn-sm" id="btnAdd">+ Nouvelle dahira</button>
+    </div>
+
+    <div id="dahirasGrid" class="quick-actions" style="margin-top:0;"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_dahiras.js') }}"></script>
+{% endblock %}

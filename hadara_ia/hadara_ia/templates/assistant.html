@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Assistant{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Assistant Hadara IA</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:28px;">
+      Posez votre question en langage naturel. L'assistant répond uniquement
+      à partir d'informations vérifiées et indique toujours ses sources.
+    </p>
+
+    <div class="chat-shell">
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg msg-assistant">
+          Assalamu alaykum. Je suis Hadara IA. Comment puis-je vous aider aujourd'hui&nbsp;?
+        </div>
+      </div>
+
+      <div class="chat-suggestions" id="chatSuggestions">
+        {% for s in suggestions %}
+          <button type="button" class="chip" data-question="{{ s }}">{{ s }}</button>
+        {% endfor %}
+      </div>
+
+      <form class="chat-input-row" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Écrivez votre question…" autocomplete="off">
+        <button type="submit">Envoyer</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  window.HADARA_INITIAL_QUESTION = {{ request.args.get('q', '')|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% endblock %}

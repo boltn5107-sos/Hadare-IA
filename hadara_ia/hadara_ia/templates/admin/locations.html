@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Lieux{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Lieux &amp; points d'intérêt</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:20px;">
+      Cliquez sur la carte pour définir les coordonnées d'un nouveau lieu.
+    </p>
+
+    <div class="admin-toolbar">
+      <input type="search" id="searchInput" placeholder="Rechercher un lieu…">
+      <button class="btn btn-primary btn-sm" id="btnAdd">+ Nouveau lieu</button>
+    </div>
+
+    <div class="map-layout">
+      <div class="card" style="max-height:560px; overflow-y:auto;">
+        <h3 style="font-size:0.95rem; margin-bottom:12px;">Lieux enregistrés</h3>
+        <div id="locationsList" class="category-list"></div>
+      </div>
+      <div id="map"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_locations.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Carte{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Carte de Tivaouane</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:20px;">
+      Votre position est utilisée automatiquement (si vous l'autorisez)
+      pour afficher les lieux à proximité et tracer un itinéraire — tout
+      se passe directement sur cette carte.
+    </p>
+
+    <div class="card" style="margin-bottom:16px; padding:16px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <input type="search" id="placeSearch" placeholder="Rechercher un lieu (ex : Grande Mosquée, point d'eau…)" style="flex:1; min-width:220px; padding:11px 16px; border-radius:999px; border:1px solid var(--color-border);" autocomplete="off">
+        <button class="btn btn-ghost btn-sm" id="btnClearRoute" type="button">Effacer l'itinéraire</button>
+      </div>
+      <div id="placeSuggestions" class="category-list" style="margin-top:8px; display:none;"></div>
+      <div id="locationStatus" style="margin-top:8px; font-size:0.82rem; color: var(--color-ink-60);"></div>
+      <div id="routeInfo" style="margin-top:8px; font-size:0.85rem; font-weight:600; color: var(--color-green-deep); display:none;"></div>
+    </div>
+
+    <div class="map-layout">
+      <div class="card">
+        <h3 style="font-size:0.95rem; margin-bottom:12px;">Catégories</h3>
+        <div class="category-list" id="categoryList">
+          <div class="category-item active" data-category="">Toutes les catégories</div>
+          {% for c in categories %}
+            <div class="category-item" data-category="{{ c.key }}">{{ c.label }}</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div id="map"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/routing.js') }}"></script>
+<script src="{{ url_for('static', filename='js/carte.js') }}"></script>
+{% endblock %}

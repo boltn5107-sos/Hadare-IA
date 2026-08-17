@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Demandes d'assistance{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Demandes d'assistance</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:20px;">
+      Priorité, affectation intelligente, suivi et clôture des demandes.
+    </p>
+
+    <div class="admin-toolbar">
+      <input type="search" id="searchInput" placeholder="Rechercher une demande…">
+      <select id="statusFilter">
+        <option value="">Tous les statuts</option>
+        <option value="EN_ATTENTE">En attente</option>
+        <option value="ACCEPTEE">Acceptée</option>
+        <option value="EN_ROUTE">En route</option>
+        <option value="EN_INTERVENTION">En intervention</option>
+        <option value="RESOLUE">Résolue</option>
+        <option value="ANNULEE">Annulée</option>
+      </select>
+    </div>
+
+    <div id="requestsList"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_requests.js') }}"></script>
+{% endblock %}

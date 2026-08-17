@@ -1,0 +1,8 @@
+# Cœur de l'application Flask (cf. cahier des charges §13)
+Flask>=3.0.0
+Flask-SQLAlchemy>=3.1.0
+Werkzeug>=3.0.0
+python-dotenv>=1.0.0
+
+# --- Module RAG (voir requirements_rag.txt pour le détail) -----------------
+-r requirements_rag.txt

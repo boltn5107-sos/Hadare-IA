@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Assistance{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:40px;">
+  <div class="container" style="max-width:640px;">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Demander de l'assistance</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:16px;">
+      Un bénévole prendra votre demande en charge dans les meilleurs délais.
+      Votre position est détectée automatiquement pour vous mettre en
+      relation avec le bénévole disponible le plus proche.
+    </p>
+
+    <div class="card" id="positionCard" style="margin-bottom:16px; padding:14px 18px; display:flex; align-items:center; gap:10px;">
+      <span id="positionDot" class="dot dot-indisponible"></span>
+      <span id="positionStatusText" style="font-size:0.85rem; color: var(--color-ink-60);">Détection de votre position…</span>
+    </div>
+
+    <form class="card" id="assistanceForm">
+      <div class="field">
+        <label>Type de demande</label>
+        <div class="pill-select">
+          {% for t in request_types %}
+          <label>
+            <input type="radio" name="type" value="{{ t.key }}" {% if loop.first %}checked{% endif %}>
+            <span>{{ t.label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Décrivez votre situation…" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="location_text">Repère (optionnel)</label>
+        <input type="text" id="location_text" name="location_text" placeholder="Ex : près de la Grande Mosquée">
+        <p style="margin:4px 0 0; font-size:0.76rem; color: var(--color-ink-60);">
+          Un détail utile pour le bénévole (votre position exacte est déjà transmise automatiquement).
+        </p>
+      </div>
+
+      <div class="field">
+        <label>Priorité</label>
+        <div class="pill-select">
+          {% for p in priorities %}
+          <label>
+            <input type="radio" name="priority" value="{{ p }}" {% if p == 'normale' %}checked{% endif %}>
+            <span>{{ p|capitalize }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Envoyer la demande</button>
+    </form>
+
+    <div id="assistanceResult" style="margin-top:20px;"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/routing.js') }}"></script>
+<script src="{{ url_for('static', filename='js/assistance.js') }}"></script>
+{% endblock %}

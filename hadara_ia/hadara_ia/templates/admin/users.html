@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Utilisateurs{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Utilisateurs &amp; rôles</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:20px;">
+      Gérer les comptes administrateurs, bénévoles, pèlerins et responsables de dahira.
+    </p>
+
+    <div class="admin-toolbar">
+      <input type="search" id="searchInput" placeholder="Rechercher un utilisateur…">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <select id="roleFilter">
+          <option value="">Tous les rôles</option>
+          {% for key, label in roles.items() %}
+          <option value="{{ key }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn btn-primary btn-sm" id="btnAddUser">+ Nouvel utilisateur</button>
+      </div>
+    </div>
+
+    <div class="table-wrap card" style="padding:0;">
+      <table id="usersTable">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>E-mail</th>
+            <th>Rôle</th>
+            <th>Statut</th>
+            <th>Créé le</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>window.HADARA_ROLES = {{ roles|tojson }};</script>
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_users.js') }}"></script>
+{% endblock %}

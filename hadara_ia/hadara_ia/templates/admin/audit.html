@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Journal d'audit{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="divider-gold"></div>
+    <h1 style="font-size:1.9rem;">Journal des actions administratives</h1>
+    <p style="color: var(--color-ink-60); margin-bottom:20px;">
+      Historique des 200 dernières actions importantes (§15 Sécurité minimale).
+    </p>
+
+    <div class="table-wrap card" style="padding:0;">
+      <table id="auditTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Acteur</th>
+            <th>Rôle</th>
+            <th>Action</th>
+            <th>Cible</th>
+            <th>Détails</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_audit.js') }}"></script>
+{% endblock %}

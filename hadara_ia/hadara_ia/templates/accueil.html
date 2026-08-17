@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Hadara IA — Accueil{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="star-motif"></div>
+  <div class="container">
+    <span class="eyebrow">Tivaouane · Gamou</span>
+    <h1>Bienvenue, cher pèlerin.</h1>
+    <p class="lead">
+      Hadara IA vous accompagne à Tivaouane : orientation, programme,
+      assistance et découverte de la Hadara, réunis en un seul endroit.
+    </p>
+
+    <form class="search-bar" id="homeSearchForm">
+      <input type="text" id="homeSearchInput" placeholder="Posez votre question à Hadara IA…" autocomplete="off">
+      <button type="submit">Demander</button>
+    </form>
+  </div>
+</section>
+
+<div class="container">
+  <div class="quick-actions">
+    <a href="{{ url_for('carte.carte_page') }}" class="quick-action">
+      <span class="qa-icon">📍</span>
+      <strong>Trouver un lieu</strong>
+      <span>Mosquées, points d'eau, secours…</span>
+    </a>
+    <a href="{{ url_for('programme.programme_page') }}" class="quick-action">
+      <span class="qa-icon">📅</span>
+      <strong>Programme</strong>
+      <span>Les événements du Gamou</span>
+    </a>
+    <a href="{{ url_for('assistance.assistance_page') }}" class="quick-action">
+      <span class="qa-icon">🤝</span>
+      <strong>Assistance</strong>
+      <span>Demander de l'aide</span>
+    </a>
+    <a href="{{ url_for('assistant.assistant_page') }}" class="quick-action">
+      <span class="qa-icon">✨</span>
+      <strong>Découvrir la Hadara</strong>
+      <span>Poser vos questions</span>
+    </a>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="divider-gold"></div>
+        <h2>Lieux à proximité</h2>
+        <p>Un aperçu des points d'intérêt à Tivaouane.</p>
+      </div>
+      <a href="{{ url_for('carte.carte_page') }}" class="btn btn-outline btn-sm">Voir la carte complète</a>
+    </div>
+
+    {% if lieux_a_la_une %}
+    <div class="quick-actions" style="margin-top:0;">
+      {% for lieu in lieux_a_la_une %}
+      <div class="card card-hover">
+        <span class="badge badge-cours" style="margin-bottom:10px;">{{ lieu.category }}</span>
+        <h3 style="margin-bottom:6px;">{{ lieu.name }}</h3>
+        <p style="font-size:0.88rem; color: var(--color-ink-60);">{{ lieu.description or "Description à venir." }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card">
+      <p style="margin:0;">Aucun lieu enregistré pour le moment. L'administrateur peut en ajouter depuis le dashboard.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if prochain_evenement %}
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <div>
+        <div class="badge badge-prise" style="margin-bottom:8px;">Prochain événement</div>
+        <h3 style="margin-bottom:4px;">{{ prochain_evenement.title }}</h3>
+        <p style="margin:0; color: var(--color-ink-60);">{{ prochain_evenement.date }} à {{ prochain_evenement.time }} — {{ prochain_evenement.location_name }}</p>
+      </div>
+      <a href="{{ url_for('programme.programme_page') }}" class="btn btn-primary">Voir le programme</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.getElementById('homeSearchForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const q = document.getElementById('homeSearchInput').value.trim();
+    const url = "{{ url_for('assistant.assistant_page') }}" + (q ? ("?q=" + encodeURIComponent(q)) : "");
+    window.location.href = url;
+  });
+</script>
+{% endblock %}
