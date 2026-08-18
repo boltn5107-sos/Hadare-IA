@@ -73,10 +73,55 @@ class ChromaVectorStore(VectorStoreBackend):
         self._collection_name = collection_name or config.chroma_collection
 
         self._client = chromadb.PersistentClient(path=self._persist_dir)
-        self._collection = self._client.get_or_create_collection(
-            name=self._collection_name,
-            metadata={"hnsw:space": "cosine"},
-        )
+        self._collection = self._get_or_recreate_collection()
+
+    def _get_or_recreate_collection(self):
+        """
+        Récupère la collection existante ou en crée une nouvelle.
+        Si la collection existe mais avec une dimension d'embedding
+        incompatible (ex: 32 vs 1024 pour BGE-M3), on la supprime
+        et on la recrée pour éviter l'erreur InvalidArgumentError.
+        """
+        import chromadb
+
+        try:
+            collection = self._client.get_collection(
+                name=self._collection_name,
+            )
+            # Vérifier la dimension : on teste avec un petit vecteur factice
+            # Si la collection est vide, pas de problème
+            count = collection.count()
+            if count == 0:
+                return self._client.get_or_create_collection(
+                    name=self._collection_name,
+                    metadata={"hnsw:space": "cosine"},
+                )
+
+            # Tester la compatibilité de dimension avec un vecteur test
+            # BGE-M3 = 1024 dimensions
+            test_dim = 1024
+            try:
+                collection.query(
+                    query_embeddings=[[0.0] * test_dim],
+                    n_results=1,
+                )
+                return collection
+            except Exception:
+                # Dimension incompatible — on supprime et recrée
+                print(f"[vector_store] Dimension incompatible détectée pour "
+                      f"'{self._collection_name}'. Suppression et recréation…")
+                self._client.delete_collection(name=self._collection_name)
+                return self._client.get_or_create_collection(
+                    name=self._collection_name,
+                    metadata={"hnsw:space": "cosine"},
+                )
+
+        except Exception:
+            # Collection n'existe pas encore — la créer
+            return self._client.get_or_create_collection(
+                name=self._collection_name,
+                metadata={"hnsw:space": "cosine"},
+            )
 
     def add(self, ids, texts, embeddings, metadatas) -> None:
         # Chroma exige des metadatas "scalaires" (pas de None/bool imbriqué

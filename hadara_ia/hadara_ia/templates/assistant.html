@@ -6,10 +6,19 @@
   <div class="container">
     <div class="divider-gold"></div>
     <h1 style="font-size:1.9rem;">Assistant Hadara IA</h1>
-    <p style="color: var(--color-ink-60); margin-bottom:28px;">
-      Posez votre question en langage naturel. L'assistant répond uniquement
-      à partir d'informations vérifiées et indique toujours ses sources.
+    <p style="color: var(--color-ink-60); margin-bottom:12px;">
+      Posez votre question en langage naturel. L'assistant répond à partir
+      des informations vérifiées présentes dans sa base documentaire.
     </p>
+    {% if doc_count > 0 %}
+      <p style="font-size:0.82rem; color: var(--color-green-emerald); margin-bottom:28px;">
+        Base documentaire active : {{ doc_count }} extraits indexés.
+      </p>
+    {% else %}
+      <p style="font-size:0.82rem; color: #9B2C2C; margin-bottom:28px;">
+        Aucun document indexé. Lancez <code>python seed_documents.py</code> pour alimenter la base.
+      </p>
+    {% endif %}
 
     <div class="chat-shell">
       <div class="chat-messages" id="chatMessages">

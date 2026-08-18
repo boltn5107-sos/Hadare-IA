@@ -39,7 +39,7 @@ class Retriever:
         query_embedding = self._embedder.embed_query(query)
         raw_results = self._store.query(
             query_embedding=query_embedding,
-            top_k=max(top_k * 2, top_k),
+            top_k=max(top_k * 3, 15),
             where=where,
         )
 
@@ -50,8 +50,9 @@ class Retriever:
 
         raw_results.sort(key=lambda r: r["adjusted_score"], reverse=True)
 
+        # Pour les questions générales, on est plus souple sur le seuil
         filtered = [
-            r for r in raw_results if r["score"] >= config.min_similarity
+            r for r in raw_results if r["score"] >= config.min_similarity * 0.7
         ]
 
         return filtered[:top_k]

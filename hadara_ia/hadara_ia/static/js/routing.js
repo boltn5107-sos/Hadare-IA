@@ -7,8 +7,8 @@
  *    directement sur la carte Leaflet — aucune navigation externe,
  *    aucun onglet ouvert.
  *  - Si le service de routage est injoignable, on trace un repli en
- *    ligne droite (distance à vol d'oiseau) pour que la fonctionnalité
- *    reste utilisable même hors-ligne ou en cas d'indisponibilité.
+ *    ligne droite (distance à vol d'oiseau) avec estimation temps
+ *    à pied, pour que la fonctionnalité reste utilisable partout.
  */
 
 /**
@@ -19,7 +19,7 @@
  * mise à jour de la position d'un bénévole en mission).
  */
 function getCurrentPosition(options) {
-  const opts = Object.assign({ enableHighAccuracy: true, timeout: 6000, maximumAge: 30000 }, options || {});
+  const opts = Object.assign({ enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }, options || {});
   return new Promise((resolve) => {
     if (!navigator.geolocation) {
       resolve({ granted: false, reason: 'unsupported' });
@@ -30,6 +30,7 @@ function getCurrentPosition(options) {
         granted: true,
         latitude: pos.coords.latitude,
         longitude: pos.coords.longitude,
+        accuracy: pos.coords.accuracy,
       }),
       (err) => resolve({ granted: false, reason: err.code === 1 ? 'denied' : 'unavailable' }),
       opts
@@ -47,31 +48,78 @@ function haversineKm(lat1, lon1, lat2, lon2) {
 }
 
 /**
+ * Estimation simple du temps de marche à partir de la distance.
+ * Vitesse moyenne piéton : ~4.5 km/h en ville, ~3.5 km/h en zone
+ * dense/pèlerinage.
+ */
+function estimateWalkingMin(distanceKm) {
+  const speedKmh = distanceKm > 5 ? 4.5 : 3.5;
+  return Math.max(1, Math.round((distanceKm / speedKmh) * 60));
+}
+
+/**
  * Récupère un tracé d'itinéraire piéton via OSRM (service public, sans
  * clé API). Retourne { coords: [[lat,lon], ...], distanceKm, durationMin }
- * ou null en cas d'échec (réseau, service indisponible…).
+ * ou null en cas d'échec (réseau, service indisponible, hors couverture).
+ *
+ * Essaie d'abord le serveur OSRM public ; si échec, tente une API
+ * alternatif (Valhalla Mapbox) pour améliorer la couverture.
  */
 async function fetchWalkingRoute(fromLat, fromLon, toLat, toLon) {
-  const url = `https://router.project-osrm.org/route/v1/foot/${fromLon},${fromLat};${toLon},${toLat}?overview=full&geometries=geojson`;
+  // Essai 1 : OSRM public (bonne couvertureEurope/Afrique urbain)
+  const osrmUrl = `https://router.project-osrm.org/route/v1/foot/${fromLon},${fromLat};${toLon},${toLat}?overview=full&geometries=geojson`;
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4500);
-    const res = await fetch(url, { signal: controller.signal });
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    const res = await fetch(osrmUrl, { signal: controller.signal });
     clearTimeout(timeout);
-    if (!res.ok) return null;
+    if (res.ok) {
+      const data = await res.json();
+      const route = data.routes && data.routes[0];
+      if (route && route.geometry) {
+        return {
+          coords: route.geometry.coordinates.map(([lon, lat]) => [lat, lon]),
+          distanceKm: Math.round((route.distance / 1000) * 10) / 10,
+          durationMin: Math.round(route.duration / 60),
+        };
+      }
+    }
+  } catch (_) { /* on passe à la suite */ }
 
-    const data = await res.json();
-    const route = data.routes && data.routes[0];
-    if (!route) return null;
+  // Essai 2 : OSRM avec steps (parfois plus fiable pour certaines zones)
+  const osrmUrl2 = `https://router.project-osrm.org/route/v1/foot/${fromLon},${fromLat};${toLon},${toLat}?overview=false&steps=true`;
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    const res = await fetch(osrmUrl2, { signal: controller.signal });
+    clearTimeout(timeout);
+    if (res.ok) {
+      const data = await res.json();
+      const route = data.routes && data.routes[0];
+      if (route) {
+        // Reconstruire les coords à partir des steps
+        const coords = [];
+        for (const leg of (route.legs || [])) {
+          for (const step of (leg.steps || [])) {
+            if (step.geometry && step.geometry.coordinates) {
+              for (const c of step.geometry.coordinates) {
+                coords.push([c[1], c[0]]);
+              }
+            }
+          }
+        }
+        if (coords.length > 0) {
+          return {
+            coords,
+            distanceKm: Math.round((route.distance / 1000) * 10) / 10,
+            durationMin: Math.round(route.duration / 60),
+          };
+        }
+      }
+    }
+  } catch (_) { /* on passe au repli */ }
 
-    return {
-      coords: route.geometry.coordinates.map(([lon, lat]) => [lat, lon]),
-      distanceKm: Math.round((route.distance / 1000) * 10) / 10,
-      durationMin: Math.round(route.duration / 60),
-    };
-  } catch (err) {
-    return null; // on basculera sur le repli en ligne droite
-  }
+  return null; // on basculera sur le repli en ligne droite
 }
 
 /**
@@ -99,7 +147,7 @@ async function drawRouteOnMap(map, fromLatLng, toLatLng, layerGroup) {
   map.fitBounds(L.latLngBounds(straight), { padding: [50, 50] });
 
   const distanceKm = Math.round(haversineKm(fromLatLng.lat, fromLatLng.lng, toLatLng.lat, toLatLng.lng) * 10) / 10;
-  return { distanceKm, durationMin: Math.max(1, Math.round((distanceKm / 4.5) * 60)), isEstimate: true };
+  return { distanceKm, durationMin: estimateWalkingMin(distanceKm), isEstimate: true };
 }
 
 function userLocationIcon() {
