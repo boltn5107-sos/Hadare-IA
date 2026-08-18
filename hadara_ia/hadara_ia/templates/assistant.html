@@ -2,40 +2,77 @@
 {% block title %}Hadara IA — Assistant{% endblock %}
 
 {% block content %}
-<section class="section" style="padding-top:40px;">
+<section class="section assistant-section">
   <div class="container">
-    <div class="divider-gold"></div>
-    <h1 style="font-size:1.9rem;">Assistant Hadara IA</h1>
-    <p style="color: var(--color-ink-60); margin-bottom:12px;">
-      Posez votre question en langage naturel. L'assistant répond à partir
-      des informations vérifiées présentes dans sa base documentaire.
-    </p>
-    {% if doc_count > 0 %}
-      <p style="font-size:0.82rem; color: var(--color-green-emerald); margin-bottom:28px;">
-        Base documentaire active : {{ doc_count }} extraits indexés.
-      </p>
-    {% else %}
-      <p style="font-size:0.82rem; color: #9B2C2C; margin-bottom:28px;">
-        Aucun document indexé. Lancez <code>python seed_documents.py</code> pour alimenter la base.
-      </p>
-    {% endif %}
+    <div class="assistant-header">
+      <div class="divider-gold"></div>
+      <div class="assistant-title-row">
+        <div class="assistant-avatar">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/>
+            <path d="M9 22v-1"/>
+            <path d="M15 22v-1"/>
+            <path d="M9 9h.01"/>
+            <path d="M15 9h.01"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="assistant-title">Assistant Hadara IA</h1>
+          <p class="assistant-subtitle">
+            Posez votre question en langage naturel. L'assistant répond à partir
+            des informations vérifiées de sa base documentaire.
+          </p>
+        </div>
+      </div>
+      {% if doc_count > 0 %}
+        <div class="assistant-status assistant-status--ok">
+          <span class="status-dot"></span>
+          {{ doc_count }} extraits indexés dans la base documentaire
+        </div>
+      {% else %}
+        <div class="assistant-status assistant-status--warn">
+          <span class="status-dot status-dot--warn"></span>
+          Aucun document indexé — Lancez <code>python seed_documents.py</code> pour alimenter la base.
+        </div>
+      {% endif %}
+    </div>
 
     <div class="chat-shell">
       <div class="chat-messages" id="chatMessages">
-        <div class="msg msg-assistant">
-          Assalamu alaykum. Je suis Hadara IA. Comment puis-je vous aider aujourd'hui&nbsp;?
+        <div class="msg msg-assistant msg--welcome">
+          <div class="msg-avatar msg-avatar--assistant">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/>
+              <path d="M9 22v-1"/><path d="M15 22v-1"/>
+              <path d="M9 9h.01"/><path d="M15 9h.01"/>
+            </svg>
+          </div>
+          <div class="msg-body">
+            <div class="msg-name">Hadara IA</div>
+            <div class="msg-content">
+              Assalamu alaykum. Je suis l'assistant Hadara IA. Comment puis-je vous aider aujourd'hui&nbsp;?
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="chat-suggestions" id="chatSuggestions">
+        <span class="suggestions-label">Suggestions :</span>
         {% for s in suggestions %}
           <button type="button" class="chip" data-question="{{ s }}">{{ s }}</button>
         {% endfor %}
       </div>
 
       <form class="chat-input-row" id="chatForm">
-        <input type="text" id="chatInput" placeholder="Écrivez votre question…" autocomplete="off">
-        <button type="submit">Envoyer</button>
+        <div class="input-wrapper">
+          <input type="text" id="chatInput" placeholder="Écrivez votre question…" autocomplete="off">
+        </div>
+        <button type="submit" class="chat-send-btn" id="sendBtn">
+          <span class="send-text">Envoyer</span>
+          <svg class="send-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
       </form>
     </div>
   </div>

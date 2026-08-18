@@ -16,6 +16,7 @@ Règle essentielle (cahier des charges §4.2) :
 """
 
 import logging
+import re
 from typing import Dict, List, Optional
 
 from .config import config
@@ -110,6 +111,16 @@ def _try_llm(prompt: str) -> Optional[str]:
 # ── Réponse depuis ChromaDB (TOUJOURS disponible) ─────────────────────
 
 
+def _strip_md(text: str) -> str:
+    """Enlève les artefacts markdown des extraits pour un rendu propre."""
+    text = re.sub(r'^#{1,3}\s+', '', text, flags=re.MULTILINE)
+    text = re.sub(r'\*\*(.+?)\*\*', r'\1', text)
+    text = re.sub(r'\*(.+?)\*', r'\1', text)
+    text = re.sub(r'^\s*[-*]\s+', '• ', text, flags=re.MULTILINE)
+    text = re.sub(r'_{3,}', '', text)
+    return text.strip()
+
+
 def _build_answer_from_passages(question: str, passages: List[Dict]) -> str:
     """
     Construit une réponse lisible à partir des passages récupérés
@@ -128,7 +139,7 @@ def _build_answer_from_passages(question: str, passages: List[Dict]) -> str:
         meta = p["metadata"]
         title = meta.get("title", "document")
         official_tag = " (source officielle)" if meta.get("official") else ""
-        text = p["text"].strip()
+        text = _strip_md(p["text"])
         # Garder un extrait suffisamment long pour être utile
         if len(text) > 400:
             text = text[:400] + "..."
