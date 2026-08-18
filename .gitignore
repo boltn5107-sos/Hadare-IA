@@ -1,2 +1,11 @@
 hadara_ia/venv/
-hadara_ia/venv/
+__pycache__/
+*.pyc
+*.pyo
+database/hadara.db
+database/chroma/
+.env
+*.egg-info/
+dist/
+build/
+*.log
